@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250">
+<defs>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#475569" stroke-width="1.8"/></marker>
+  <style>
+    .h{font:700 34px Arial,sans-serif;fill:#172554}.sub{font:18px Arial,sans-serif;fill:#475569}
+    .node{font:600 19px Arial,sans-serif;fill:#172033;text-anchor:middle}
+    .small{font:16px Arial,sans-serif;fill:#334155;text-anchor:middle}
+    .section{font:700 24px Arial,sans-serif;fill:#172554}
+    .body{font:17px Arial,sans-serif;fill:#243247}
+    .edge{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .yes{font:700 16px Arial,sans-serif;fill:#15803d}.no{font:700 16px Arial,sans-serif;fill:#b91c1c}
+  </style>
+</defs>
+<rect width="1800" height="1250" fill="#f8fafc"/>
+<text x="70" y="70" class="h">IT103 · SESSION01 · EX02</text>
+<text x="70" y="108" class="sub">USER FLOW — KIỂM TRA TRẠNG THÁI SỚM (HEURISTIC #5: PHÒNG NGỪA LỖI)</text>
+<rect x="70" y="145" width="1660" height="670" rx="22" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="105" y="190" class="section">02 · SƠ ĐỒ USER FLOW</text>
+
+<!-- Start to first decision -->
+<rect x="660" y="220" width="480" height="62" rx="31" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="900" y="258" class="node">Khách mở trang quán</text>
+<path d="M900 282 V322" class="edge"/>
+<rect x="650" y="325" width="500" height="72" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="900" y="354" class="node">Hiển thị menu và chọn món</text>
+<text x="900" y="379" class="small">(thao tác)</text>
+<path d="M900 397 V433" class="edge"/>
+<polygon points="900,430 1055,490 900,550 745,490" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="900" y="497" class="node">Quán đang mở?</text>
+
+<!-- open yes path -->
+<path d="M900 550 V590" class="edge"/>
+<text x="920" y="578" class="yes">CÓ</text>
+<polygon points="900,590 1055,650 900,710 745,650" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+<text x="900" y="657" class="node">Món còn hàng?</text>
+
+<!-- closed no -->
+<path d="M1055 490 H1320 V545" class="edge"/>
+<text x="1135" y="475" class="no">KHÔNG</text>
+<rect x="1210" y="545" width="260" height="78" rx="39" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+<text x="1340" y="577" class="node">Gợi ý quán</text><text x="1340" y="602" class="node">tương tự</text>
+
+<!-- item yes path -->
+<path d="M900 710 V744" class="edge"/>
+<text x="920" y="735" class="yes">CÓ</text>
+<rect x="650" y="745" width="500" height="56" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="900" y="780" class="node">Thêm vào giỏ hàng → Xem giỏ hàng</text>
+<path d="M1150 773 H1535 V730" class="edge"/>
+<rect x="1380" y="650" width="300" height="80" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+<text x="1530" y="681" class="node">Bấm Đặt đơn</text><text x="1530" y="706" class="small">và thanh toán</text>
+<path d="M1530 650 V615" class="edge"/>
+<rect x="1400" y="545" width="260" height="68" rx="34" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+<text x="1530" y="587" class="node">Thanh toán thành công</text>
+
+<!-- item no -->
+<path d="M1055 650 H1190 V700 H1210" class="edge"/>
+<text x="1090" y="635" class="no">KHÔNG</text>
+<rect x="1210" y="675" width="260" height="78" rx="39" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+<text x="1340" y="707" class="node">Gợi ý quán</text><text x="1340" y="732" class="node">tương tự</text>
+
+<!-- lower sections -->
+<rect x="70" y="850" width="790" height="330" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="105" y="895" class="section">01 · 3 LỖI LOGIC TRONG SƠ ĐỒ CŨ</text>
+<text x="110" y="940" class="body">1. Nhánh “Không” ở quyết định “Quán đang mở?” bị thiếu mũi tên</text>
+<text x="135" y="968" class="body">→ Khách bị mắc kẹt, không có hướng xử lý.</text>
+<text x="110" y="1015" class="body">2. Màn hình “Hết hàng” là nhánh cụt (Dead End)</text>
+<text x="135" y="1043" class="body">→ Không có lối quay lại hoặc gợi ý món thay thế.</text>
+<text x="110" y="1090" class="body">3. Kiểm tra món còn hàng quá muộn, sau khi bấm Đặt đơn</text>
+<text x="135" y="1118" class="body">→ Vi phạm Heuristic #5: Phòng ngừa lỗi.</text>
+<text x="110" y="1155" class="small" text-anchor="start">Cách sửa: kiểm tra quán và món trước “Thêm vào giỏ hàng”.</text>
+
+<rect x="900" y="850" width="830" height="330" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="935" y="895" class="section">03 · KIỂM THỬ CA B</text>
+<text x="940" y="940" class="body">Tình huống: Khách vào lúc 20:10, chọn món Chả giò đã hết hàng.</text>
+<text x="940" y="985" class="body">Luồng đi qua:</text>
+<text x="970" y="1020" class="body">1. Khách mở trang quán</text>
+<text x="970" y="1052" class="body">2. Hiển thị menu và chọn món</text>
+<text x="970" y="1084" class="body">3. Quán đang mở? → CÓ</text>
+<text x="970" y="1116" class="body">4. Món còn hàng? → KHÔNG</text>
+<text x="970" y="1148" class="body">5. Gợi ý món tương tự → Kết thúc nhánh</text>
+<rect x="1435" y="985" width="245" height="82" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="1557" y="1018" class="node">Nhãn nút bị khóa</text>
+<text x="1557" y="1048" class="node" fill="#c2410c">“Tạm hết hàng”</text>
+<text x="940" y="1170" class="small" text-anchor="start">Kết quả: Không cho thêm món hết hàng vào giỏ, không đi đến thanh toán.</text>
+<text x="70" y="1220" class="sub">Tên bảng FigJam: [Tên Lớp]_IT103_Session01_Ex02  ·  Quyền chia sẻ: Anyone with the link — Can view</text>
+</svg>
